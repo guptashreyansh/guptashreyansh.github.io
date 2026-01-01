@@ -18,8 +18,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
     <title>Understanding React Hooks: A Deep Dive into useState and useEffect | Shreyansh Gupta</title>
-  <script defer src="/runtime.development.921dba92d26b99cc2ac5.js"></script><script defer src="/index.development.c7f571459f83cc81043b.js"></script><link href="/index.39ace1ee68959a121615.css" rel="stylesheet"></head>
+    <script>
+      // Set theme immediately before page renders
+      (function() {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+  <script defer src="/runtime.development.16d14b400f862704b1e9.js"></script><script defer src="/index.development.11c2b426a8457e5a1b22.js"></script><link href="/index.7d47300575a661096f85.css" rel="stylesheet"></head>
   <body class="min-h-screen w-screen">
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+      </svg>
+      <svg class="moon-icon" style="display: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+      </svg>
+    </button>
     <div class="body-container mx-auto px-6 pb-6">
       <div class="w-full pt-4 mb-6">
         <a href="/" class="name-header inline-block hover:opacity-80 transition-opacity">
@@ -92,7 +107,7 @@
 
         <footer class="mt-12 pt-8 border-t border-gray-200">
           <div class="flex items-center justify-between flex-wrap gap-4">
-            <a href="/blog/" class="text-purple-600 hover:text-purple-700 font-semibold transition-colors">
+            <a href="/blog/" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
               ← All Articles
             </a>
             <div class="social-links-container">
@@ -116,6 +131,70 @@
         </footer>
       </article>
     </div>
+    <script>
+      // Dark mode functionality for blog posts
+      (function() {
+        const html = document.documentElement;
+        
+        function getTheme() {
+          return localStorage.getItem('theme') || 'light';
+        }
+        
+        function setTheme(theme) {
+          html.setAttribute('data-theme', theme);
+          localStorage.setItem('theme', theme);
+        }
+        
+        function updateThemeIcon(theme) {
+          const themeToggle = document.getElementById('theme-toggle');
+          if (!themeToggle) return;
+          
+          const sunIcon = themeToggle.querySelector('.sun-icon');
+          const moonIcon = themeToggle.querySelector('.moon-icon');
+          
+          if (theme === 'dark') {
+            if (sunIcon) sunIcon.style.display = 'none';
+            if (moonIcon) moonIcon.style.display = 'block';
+          } else {
+            if (sunIcon) sunIcon.style.display = 'block';
+            if (moonIcon) moonIcon.style.display = 'none';
+          }
+        }
+        
+        // Initialize theme immediately
+        const savedTheme = getTheme();
+        setTheme(savedTheme);
+        
+        // Initialize toggle when DOM is ready
+        function initTheme() {
+          updateThemeIcon(savedTheme);
+          
+          const themeToggle = document.getElementById('theme-toggle');
+          if (themeToggle) {
+            // Use onclick to ensure it works
+            themeToggle.onclick = function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              const currentTheme = html.getAttribute('data-theme') || 'light';
+              const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+              setTheme(newTheme);
+              updateThemeIcon(newTheme);
+              return false;
+            };
+          }
+        }
+        
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initTheme);
+        } else {
+          // DOM already loaded
+          window.addEventListener('load', initTheme);
+          // Also try immediately
+          setTimeout(initTheme, 100);
+        }
+      })();
+    </script>
   </body>
 </html>
 
