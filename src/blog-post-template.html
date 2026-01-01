@@ -20,6 +20,14 @@
     <title>{{BLOG_TITLE}} | Shreyansh Gupta</title>
   </head>
   <body class="min-h-screen w-screen">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+      </svg>
+      <svg class="moon-icon" style="display: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+      </svg>
+    </button>
     <div class="body-container mx-auto px-6 pb-6">
       <div class="w-full pt-4 mb-6">
         <a href="/" class="name-header inline-block hover:opacity-80 transition-opacity">
@@ -44,7 +52,7 @@
 
         <footer class="mt-12 pt-8 border-t border-gray-200">
           <div class="flex items-center justify-between flex-wrap gap-4">
-            <a href="/blog/" class="text-purple-600 hover:text-purple-700 font-semibold transition-colors">
+            <a href="/blog/" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
               ← All Articles
             </a>
             <div class="social-links-container">
@@ -68,6 +76,42 @@
         </footer>
       </article>
     </div>
+    <script>
+      // Dark mode functionality for blog posts
+      (function() {
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        
+        function updateThemeIcon(theme) {
+          if (!themeToggle) return;
+          const sunIcon = themeToggle.querySelector('.sun-icon');
+          const moonIcon = themeToggle.querySelector('.moon-icon');
+          
+          if (theme === 'dark') {
+            if (sunIcon) sunIcon.style.display = 'none';
+            if (moonIcon) moonIcon.style.display = 'block';
+          } else {
+            if (sunIcon) sunIcon.style.display = 'block';
+            if (moonIcon) moonIcon.style.display = 'none';
+          }
+        }
+        
+        updateThemeIcon(savedTheme);
+        
+        if (themeToggle) {
+          themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
 

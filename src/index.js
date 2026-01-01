@@ -2,6 +2,46 @@ import "./assets";
 import "./style.css";
 import { blogPosts } from "./blog-data.js";
 
+// Dark mode functionality
+function initDarkMode() {
+  const themeToggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  
+  // Check for saved theme preference or default to light mode
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  html.setAttribute('data-theme', savedTheme);
+  
+  // Update toggle icon
+  updateThemeIcon(savedTheme);
+  
+  // Toggle theme on button click
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
+}
+
+function updateThemeIcon(theme) {
+  const themeToggle = document.getElementById('theme-toggle');
+  if (!themeToggle) return;
+  
+  const sunIcon = themeToggle.querySelector('.sun-icon');
+  const moonIcon = themeToggle.querySelector('.moon-icon');
+  
+  if (theme === 'dark') {
+    if (sunIcon) sunIcon.style.display = 'none';
+    if (moonIcon) moonIcon.style.display = 'block';
+  } else {
+    if (sunIcon) sunIcon.style.display = 'block';
+    if (moonIcon) moonIcon.style.display = 'none';
+  }
+}
+
 // Initialize Prism.js for syntax highlighting on blog post pages
 function initializeSyntaxHighlighting() {
   if (document.querySelector('.blog-post-body pre code')) {
@@ -77,6 +117,9 @@ function displayAllBlogPosts() {
 }
 
 function main() {
+  // Initialize dark mode immediately to prevent flash
+  initDarkMode();
+  
   window.addEventListener("load", () => {
     if (window.location.pathname === "/blog" || window.location.pathname === "/blog/") {
       displayAllBlogPosts();

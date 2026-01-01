@@ -3,10 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --color-hashnode-primary: rgba(40, 98, 255, 1);
-  --color-gradient-start: #667eea;
-  --color-gradient-end: #764ba2;
+  --color-primary: #2563eb;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #1e40af;
+  --color-accent: #06b6d4;
+  --color-text: #1f2937;
+  --color-text-light: #6b7280;
+  --color-bg: #f8fafc;
+  --color-bg-card: #ffffff;
+  --color-border: #e5e7eb;
   font-size: 20px;
+}
+
+[data-theme="dark"] {
+  --color-primary: #60a5fa;
+  --color-primary-light: #93c5fd;
+  --color-primary-dark: #3b82f6;
+  --color-accent: #22d3ee;
+  --color-text: #f1f5f9;
+  --color-text-light: #cbd5e1;
+  --color-bg: #0f172a;
+  --color-bg-card: #1e293b;
+  --color-border: #334155;
+  --color-category-bg: #1e3a8a;
+  --color-category-text: #dbeafe;
 }
 
 * {
@@ -14,20 +34,18 @@
 }
 
 body {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  background-attachment: fixed;
+  background: var(--color-bg);
   min-height: 100vh;
 }
 
 .body-container {
   max-width: 1000px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  background: var(--color-bg-card);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   margin: 2rem auto;
   padding: 2rem;
-  animation: fadeInUp 0.8s ease-out;
+  animation: fadeInUp 0.6s ease-out;
 }
 
 @keyframes fadeInUp {
@@ -94,14 +112,14 @@ body {
 
 .profile-img {
   width: 250px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .profile-img:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .icon-44 {
@@ -130,10 +148,7 @@ body {
 
 .header {
   font-size: 36px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-text);
   font-weight: 700;
   letter-spacing: -0.5px;
 }
@@ -145,15 +160,12 @@ body {
 }
 
 .blog-title a {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  transition: all 0.3s ease;
+  color: var(--color-primary);
+  transition: color 0.2s ease;
 }
 
 .blog-title a:hover {
-  text-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  color: var(--color-primary-dark);
 }
 
 .blog-content {
@@ -162,42 +174,50 @@ body {
 }
 
 .blog-card {
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 16px;
+  background: var(--color-bg-card);
+  border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  border: 1px solid rgba(102, 126, 234, 0.1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
 }
 
 .blog-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
-  border-color: rgba(102, 126, 234, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--color-primary-light);
 }
 
 .blog-category {
   display: inline-block;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--color-primary);
   color: white;
-  border-radius: 8px;
+  border-radius: 6px;
   margin-right: 8px;
   margin-bottom: 4px;
   padding: 4px 12px;
   font-size: 14px;
   font-weight: 500;
-  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
-  transition: transform 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .blog-category:hover {
-  transform: scale(1.05);
+  background: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .blog-category {
+  background: var(--color-category-bg, #1e3a8a);
+  color: var(--color-category-text, #dbeafe);
+}
+
+[data-theme="dark"] .blog-category:hover {
+  background: #1e40af;
 }
 
 .loader {
-  border: 5px solid #f3f3f3;
-  border-top: 5px solid var(--color-hashnode-primary);
+  border: 5px solid var(--color-border);
+  border-top: 5px solid var(--color-primary);
   border-radius: 50%;
   width: 44px;
   height: 44px;
@@ -220,36 +240,30 @@ body {
 .name-header {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-text);
   letter-spacing: -0.5px;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+  border-bottom: 2px solid var(--color-border);
 }
 
 .blog-section-header {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-text);
   margin-bottom: 1.5rem;
   letter-spacing: -0.5px;
 }
 
 .blog-date {
-  color: #6b7280;
+  color: var(--color-text-light);
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 0.75rem;
 }
 
 .blog-description {
-  color: #4b5563;
+  color: var(--color-text-light);
   line-height: 1.7;
   margin-bottom: 1rem;
 }
@@ -257,10 +271,7 @@ body {
 .blog-post-title {
   font-size: 42px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-text);
   margin-bottom: 1rem;
   line-height: 1.2;
   letter-spacing: -1px;
@@ -269,7 +280,7 @@ body {
 .blog-post-meta {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+  border-bottom: 2px solid var(--color-border);
 }
 
 .blog-post-body {
@@ -278,16 +289,20 @@ body {
   color: #374151;
 }
 
+[data-theme="dark"] .blog-post-body {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .blog-post-body p {
+  color: var(--color-text);
+}
+
 .blog-post-body h2 {
   font-size: 32px;
   font-weight: 700;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  color: #1f2937;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-text);
 }
 
 .blog-post-body h3 {
@@ -322,6 +337,51 @@ body {
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 }
 
+[data-theme="dark"] .blog-post-body code {
+  background-color: #334155;
+  color: #f87171;
+}
+
+[data-theme="dark"] .blog-post-body h3 {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .blog-post-body ul,
+[data-theme="dark"] .blog-post-body ol {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .blog-post-body li {
+  color: var(--color-text);
+}
+
+/* Override Tailwind gray text classes in dark mode for better readability */
+[data-theme="dark"] .text-gray-600,
+[data-theme="dark"] .text-gray-700 {
+  color: var(--color-text-light) !important;
+}
+
+/* Fix "All Articles" button in dark mode - make it white/light */
+[data-theme="dark"] .text-blue-600 {
+  color: var(--color-text) !important;
+}
+
+[data-theme="dark"] .text-blue-600:hover {
+  color: var(--color-primary-light) !important;
+}
+
+/* Specifically target the "All Articles" link in footer - ensure it's white in dark mode */
+[data-theme="dark"] footer a[href="/blog/"],
+[data-theme="dark"] footer a.text-blue-600 {
+  color: var(--color-text) !important;
+}
+
+[data-theme="dark"] footer a[href="/blog/"]:hover,
+[data-theme="dark"] footer a.text-blue-600:hover,
+[data-theme="dark"] footer a.hover\:text-blue-700:hover {
+  color: var(--color-primary-light) !important;
+}
+
 .blog-post-body pre {
   background-color: #1f2937;
   color: #f9fafb;
@@ -330,6 +390,12 @@ body {
   overflow-x: auto;
   margin: 1.5rem 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .blog-post-body pre {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid var(--color-border);
 }
 
 .blog-post-body pre code {
@@ -362,13 +428,13 @@ body {
 }
 
 .blog-post-body a {
-  color: #667eea;
+  color: var(--color-primary);
   text-decoration: underline;
   transition: color 0.2s ease;
 }
 
 .blog-post-body a:hover {
-  color: #764ba2;
+  color: var(--color-primary-dark);
 }
 
 .blog-categories-container {
@@ -377,7 +443,54 @@ body {
   gap: 0.5rem;
 }
 
+/* Dark mode toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--color-text);
+  transition: fill 0.2s ease;
+}
+
+[data-theme="dark"] .theme-toggle {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
 @media (max-width: 768px) {
+  .theme-toggle {
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+  }
+  
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+  
   .blog-post-title {
     font-size: 32px;
   }
