@@ -11,9 +11,7 @@
   "license": "ISC",
   "description": "",
   "repository": "git@github.com:guptashreyansh/guptashreyansh.github.io.git",
-  "dependencies": {
-    "rss-parser": "^3.13.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "css-loader": "^7.1.2",
     "css-minimizer-webpack-plugin": "^7.0.0",

@@ -1,0 +1,8 @@
+{
+  "id": "building-restful-apis",
+  "title": "Building RESTful APIs with Ruby on Rails: Best Practices and Patterns",
+  "date": "2024-01-10",
+  "summary": "Learn how to design and implement robust RESTful APIs using Ruby on Rails. Discover best practices for authentication, error handling, and API versioning.",
+  "categories": ["Ruby on Rails", "Backend", "API"]
+}
+

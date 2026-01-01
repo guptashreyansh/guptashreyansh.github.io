@@ -5,17 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Explore the fundamentals of React Hooks, focusing on useState and useEffect. Learn how these powerful hooks can simplify your component logic and improve code reusability."
+      content="<%= htmlWebpackPlugin.options.templateParameters.BLOG_DESCRIPTION %>"
     />
-    <meta property="og:title" content="Understanding React Hooks: A Deep Dive into useState and useEffect | Shreyansh Gupta" />
+    <meta property="og:title" content="<%= htmlWebpackPlugin.options.templateParameters.BLOG_TITLE %> | Shreyansh Gupta" />
     <meta
       property="og:description"
-      content="Explore the fundamentals of React Hooks, focusing on useState and useEffect. Learn how these powerful hooks can simplify your component logic and improve code reusability."
+      content="<%= htmlWebpackPlugin.options.templateParameters.BLOG_DESCRIPTION %>"
     />
     <meta property="og:type" content="article" />
-    <link rel="icon" href="./assets/Profile-lightgrey-square-v2.png" />
+    <link rel="icon" href="../assets/Profile-lightgrey-square-v2.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
     <title>Understanding React Hooks: A Deep Dive into useState and useEffect | Shreyansh Gupta</title>
-  <script defer src="/runtime.development.5eccef74a11352b37034.js"></script><script defer src="/index.development.1c378892c6bff667d137.js"></script><link href="/index.a03974bf49b363558ea7.css" rel="stylesheet"></head>
+  <script defer src="/runtime.development.b34a5f9150d0c26a3afb.js"></script><script defer src="/index.development.6e9c92ceda1b5dd428fb.js"></script><link href="/index.7da776a8f5cb3bc6241a.css" rel="stylesheet"></head>
   <body class="min-h-screen w-screen">
     <div class="body-container mx-auto px-6 pb-6">
       <div class="w-full pt-4 mb-6">
@@ -36,62 +39,55 @@
         </header>
 
         <div class="blog-post-body">
-          <p>React Hooks revolutionized the way we write React components. Introduced in React 16.8, hooks allow you to use state and other React features without writing a class component.</p>
-      
-      <h2>What are React Hooks?</h2>
-      <p>Hooks are functions that let you "hook into" React state and lifecycle features from function components. They provide a more direct API to the React concepts you already know: props, state, context, refs, and lifecycle.</p>
-      
-      <h2>The useState Hook</h2>
-      <p>The useState hook is one of the most commonly used hooks. It allows you to add state to functional components. Here's a simple example:</p>
-      
-      <pre><code>import React, { useState } from 'react';
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
 
-function Counter() {
+<h2>Introduction to Hooks</h2>
+<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+<h2>Basic Usage</h2>
+<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+
+<pre><code class="language-javascript">function Counter() {
   const [count, setCount] = useState(0);
+  
+  const increment = () => {
+    setCount(count + 1);
+  };
   
   return (
     &lt;div&gt;
-      &lt;p&gt;You clicked {count} times&lt;/p&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
-        Click me
-      &lt;/button&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={increment}&gt;Increment&lt;/button&gt;
     &lt;/div&gt;
   );
 }</code></pre>
-      
-      <p>The useState hook returns a pair: the current state value and a function that lets you update it. You can call this function from an event handler or somewhere else.</p>
-      
-      <h2>The useEffect Hook</h2>
-      <p>The useEffect hook lets you perform side effects in function components. It serves the same purpose as componentDidMount, componentDidUpdate, and componentWillUnmount combined in React classes.</p>
-      
-      <pre><code>import React, { useState, useEffect } from 'react';
 
-function Example() {
-  const [count, setCount] = useState(0);
+<p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+
+<h2>Advanced Patterns</h2>
+<p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+
+<pre><code class="language-javascript">function useCustomHook(initialValue) {
+  const [value, setValue] = useState(initialValue);
   
   useEffect(() => {
-    document.title = `You clicked ${count} times`;
-  });
+    console.log('Value changed:', value);
+  }, [value]);
   
-  return (
-    &lt;div&gt;
-      &lt;p&gt;You clicked {count} times&lt;/p&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
-        Click me
-      &lt;/button&gt;
-    &lt;/div&gt;
-  );
+  return [value, setValue];
 }</code></pre>
-      
-      <h2>Best Practices</h2>
-      <ul>
-        <li>Only call hooks at the top level of your function</li>
-        <li>Don't call hooks inside loops, conditions, or nested functions</li>
-        <li>Use multiple useState calls for different pieces of state</li>
-        <li>Clean up effects to prevent memory leaks</li>
-      </ul>
-      
-      <p>Understanding these fundamental hooks is crucial for modern React development. They provide a cleaner, more intuitive way to manage component state and side effects.</p>
+
+<p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+
+<h2>Best Practices</h2>
+<ul>
+  <li>Always call hooks at the top level of your function</li>
+  <li>Don't call hooks inside loops, conditions, or nested functions</li>
+  <li>Use multiple useState calls for different pieces of state</li>
+  <li>Clean up effects to prevent memory leaks</li>
+</ul>
+
+<p>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.</p>
         </div>
 
         <footer class="mt-12 pt-8 border-t border-gray-200">
@@ -108,12 +104,12 @@ function Example() {
               >
                 <img
                   class="icon-40"
-                  src="./assets/icons8-linkedin-48x48.svg"
+                  src="../assets/icons8-linkedin-48x48.svg"
                   alt="LinkedIn"
                 />
               </a>
               <a target="_blank" href="https://x.com/_backslashzero" aria-label="Twitter/X">
-                <img class="icon-40" src="./assets/icons8-x-48x48.svg" alt="Twitter" />
+                <img class="icon-40" src="../assets/icons8-x-48x48.svg" alt="Twitter" />
               </a>
             </div>
           </div>

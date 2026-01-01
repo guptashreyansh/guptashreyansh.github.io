@@ -4,8 +4,35 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const fs = require('fs');
 
-// Read blog posts data
-const { blogPosts } = require('./src/blog-data.cjs');
+// Load blog posts from articles directory
+const { loadBlogPosts } = require('./src/blog-data-loader.cjs');
+const blogPosts = loadBlogPosts();
+
+// Generate blog-data.js once at startup (before webpack starts watching)
+function generateBlogDataFile() {
+  const blogPostsMetadata = blogPosts.map(post => ({
+    id: post.id,
+    title: post.title,
+    date: post.date,
+    summary: post.summary,
+    categories: post.categories,
+  }));
+  const blogDataContent = `// Auto-generated from src/articles/ directory
+export const blogPosts = ${JSON.stringify(blogPostsMetadata, null, 2)};
+`;
+  const outputPath = path.join(__dirname, 'src', 'blog-data.js');
+  const currentContent = fs.existsSync(outputPath) 
+    ? fs.readFileSync(outputPath, 'utf8') 
+    : '';
+  
+  // Only write if content changed
+  if (currentContent !== blogDataContent) {
+    fs.writeFileSync(outputPath, blogDataContent);
+  }
+}
+
+// Generate the file immediately
+generateBlogDataFile();
 
 // Helper function to format dates
 function formatDate(dateString) {
@@ -62,7 +89,24 @@ module.exports = (env) => ({
     port: 8080,
     open: false,
   },
+  watchOptions: {
+    ignored: [
+      '**/blog-data.js',
+      '**/node_modules/**',
+      path.join(__dirname, 'src', 'blog-data.js'),
+    ],
+  },
   plugins: [
+    // Regenerate blog-data.js when articles change (but ignore the file itself)
+    {
+      apply: (compiler) => {
+        compiler.hooks.beforeCompile.tap('GenerateBlogData', () => {
+          // Regenerate if articles changed, but this won't trigger recompilation
+          // because blog-data.js is in watchOptions.ignored
+          generateBlogDataFile();
+        });
+      },
+    },
     new HtmlWebpackPlugin({
       template: 'src/index.html',
       chunks: ['index'],

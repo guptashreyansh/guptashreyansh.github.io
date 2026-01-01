@@ -5,17 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Learn how to design and implement robust RESTful APIs using Ruby on Rails. Discover best practices for authentication, error handling, and API versioning."
+      content="<%= htmlWebpackPlugin.options.templateParameters.BLOG_DESCRIPTION %>"
     />
-    <meta property="og:title" content="Building RESTful APIs with Ruby on Rails: Best Practices and Patterns | Shreyansh Gupta" />
+    <meta property="og:title" content="<%= htmlWebpackPlugin.options.templateParameters.BLOG_TITLE %> | Shreyansh Gupta" />
     <meta
       property="og:description"
-      content="Learn how to design and implement robust RESTful APIs using Ruby on Rails. Discover best practices for authentication, error handling, and API versioning."
+      content="<%= htmlWebpackPlugin.options.templateParameters.BLOG_DESCRIPTION %>"
     />
     <meta property="og:type" content="article" />
-    <link rel="icon" href="./assets/Profile-lightgrey-square-v2.png" />
+    <link rel="icon" href="../assets/Profile-lightgrey-square-v2.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
     <title>Building RESTful APIs with Ruby on Rails: Best Practices and Patterns | Shreyansh Gupta</title>
-  <script defer src="/runtime.development.5eccef74a11352b37034.js"></script><script defer src="/index.development.1c378892c6bff667d137.js"></script><link href="/index.a03974bf49b363558ea7.css" rel="stylesheet"></head>
+  <script defer src="/runtime.development.b34a5f9150d0c26a3afb.js"></script><script defer src="/index.development.6e9c92ceda1b5dd428fb.js"></script><link href="/index.7da776a8f5cb3bc6241a.css" rel="stylesheet"></head>
   <body class="min-h-screen w-screen">
     <div class="body-container mx-auto px-6 pb-6">
       <div class="w-full pt-4 mb-6">
@@ -36,59 +39,63 @@
         </header>
 
         <div class="blog-post-body">
-          <p>Ruby on Rails provides an excellent framework for building RESTful APIs. With its convention-over-configuration philosophy, Rails makes it easy to create well-structured, maintainable APIs.</p>
-      
-      <h2>What is REST?</h2>
-      <p>REST (Representational State Transfer) is an architectural style for designing networked applications. A RESTful API uses HTTP requests to access and use data, following specific principles:</p>
-      <ul>
-        <li>Stateless: Each request contains all the information needed to process it</li>
-        <li>Client-Server: Clear separation between client and server</li>
-        <li>Cacheable: Responses can be cached to improve performance</li>
-        <li>Uniform Interface: Consistent way of interacting with resources</li>
-      </ul>
-      
-      <h2>Rails API Setup</h2>
-      <p>When building an API-only Rails application, you can use the <code>--api</code> flag:</p>
-      
-      <pre><code>rails new my_api --api</code></pre>
-      
-      <p>This creates a lightweight Rails application optimized for API development, removing unnecessary middleware and views.</p>
-      
-      <h2>RESTful Routes</h2>
-      <p>Rails follows REST conventions for routing. Here's a typical resource route:</p>
-      
-      <pre><code>Rails.application.routes.draw do
-  resources :articles
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+
+<h2>What is REST?</h2>
+<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+<ul>
+  <li>Stateless: Each request contains all the information needed</li>
+  <li>Client-Server: Clear separation between client and server</li>
+  <li>Cacheable: Responses can be cached to improve performance</li>
+  <li>Uniform Interface: Consistent way of interacting with resources</li>
+</ul>
+
+<h2>Rails API Setup</h2>
+<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+
+<pre><code class="language-bash">rails new my_api --api
+cd my_api
+rails generate scaffold Article title:string content:text</code></pre>
+
+<p>Eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+
+<h2>RESTful Routes</h2>
+<p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.</p>
+
+<pre><code class="language-ruby">Rails.application.routes.draw do
+  namespace :api do
+    namespace :v1 do
+      resources :articles, only: [:index, :show, :create, :update, :destroy]
+    end
+  end
 end</code></pre>
-      
-      <p>This single line creates all the standard REST routes:</p>
-      <ul>
-        <li>GET /articles - index</li>
-        <li>GET /articles/:id - show</li>
-        <li>POST /articles - create</li>
-        <li>PATCH/PUT /articles/:id - update</li>
-        <li>DELETE /articles/:id - destroy</li>
-      </ul>
-      
-      <h2>JSON Responses</h2>
-      <p>Rails makes it easy to render JSON responses. You can use the <code>render json:</code> method in your controllers:</p>
-      
-      <pre><code>class ArticlesController &lt; ApplicationController
+
+<p>Eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+
+<h2>JSON Responses</h2>
+<p>Consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+
+<pre><code class="language-ruby">class Api::V1::ArticlesController < ApplicationController
   def index
     @articles = Article.all
-    render json: @articles
+    render json: @articles, status: :ok
   end
   
   def show
     @article = Article.find(params[:id])
-    render json: @article
+    render json: @article, status: :ok
+  rescue ActiveRecord::RecordNotFound
+    render json: { error: 'Not found' }, status: :not_found
   end
 end</code></pre>
-      
-      <h2>Error Handling</h2>
-      <p>Proper error handling is crucial for API development. Rails provides several ways to handle errors:</p>
-      
-      <pre><code>class ApplicationController &lt; ActionController::API
+
+<p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.</p>
+
+<h2>Error Handling</h2>
+<p>Nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.</p>
+
+<pre><code class="language-ruby">class ApplicationController < ActionController::API
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
   rescue_from ActiveRecord::RecordInvalid, with: :unprocessable_entity
   
@@ -102,34 +109,8 @@ end</code></pre>
     render json: { errors: exception.record.errors }, status: :unprocessable_entity
   end
 end</code></pre>
-      
-      <h2>Authentication</h2>
-      <p>For API authentication, consider using JWT (JSON Web Tokens) or API keys. Here's a simple example using JWT:</p>
-      
-      <pre><code>class Api::V1::AuthController &lt; ApplicationController
-  def login
-    user = User.find_by(email: params[:email])
-    if user && user.authenticate(params[:password])
-      token = JWT.encode({ user_id: user.id }, Rails.application.secrets.secret_key_base)
-      render json: { token: token }
-    else
-      render json: { error: 'Invalid credentials' }, status: :unauthorized
-    end
-  end
-end</code></pre>
-      
-      <h2>API Versioning</h2>
-      <p>Versioning your API is important for maintaining backward compatibility. Rails makes this easy with namespaced routes:</p>
-      
-      <pre><code>Rails.application.routes.draw do
-  namespace :api do
-    namespace :v1 do
-      resources :articles
-    end
-  end
-end</code></pre>
-      
-      <p>By following these patterns and best practices, you can build robust, maintainable RESTful APIs with Ruby on Rails that scale with your application's needs.</p>
+
+<p>Vel illum qui dolorem eum fugiat quo voluptas nulla pariatur. At vero eos et accusamus et iusto odio dignissimos ducimus.</p>
         </div>
 
         <footer class="mt-12 pt-8 border-t border-gray-200">
@@ -146,12 +127,12 @@ end</code></pre>
               >
                 <img
                   class="icon-40"
-                  src="./assets/icons8-linkedin-48x48.svg"
+                  src="../assets/icons8-linkedin-48x48.svg"
                   alt="LinkedIn"
                 />
               </a>
               <a target="_blank" href="https://x.com/_backslashzero" aria-label="Twitter/X">
-                <img class="icon-40" src="./assets/icons8-x-48x48.svg" alt="Twitter" />
+                <img class="icon-40" src="../assets/icons8-x-48x48.svg" alt="Twitter" />
               </a>
             </div>
           </div>

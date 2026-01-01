@@ -2,6 +2,24 @@ import "./assets";
 import "./style.css";
 import { blogPosts } from "./blog-data.js";
 
+// Initialize Prism.js for syntax highlighting on blog post pages
+function initializeSyntaxHighlighting() {
+  if (document.querySelector('.blog-post-body pre code')) {
+    // Prism.js is loaded via CDN in the blog post template
+    // Wait for it to be available
+    if (typeof window.Prism !== 'undefined') {
+      window.Prism.highlightAll();
+    } else {
+      // Retry after a short delay if Prism isn't loaded yet
+      setTimeout(() => {
+        if (typeof window.Prism !== 'undefined') {
+          window.Prism.highlightAll();
+        }
+      }, 100);
+    }
+  }
+}
+
 function formatDate(dateString) {
   const date = new Date(dateString);
   const options = { year: 'numeric', month: 'long', day: 'numeric' };
@@ -64,6 +82,9 @@ function main() {
       displayAllBlogPosts();
     } else if (window.location.pathname === "/" || window.location.pathname === "/index.html") {
       displayBlogPreviews();
+    } else if (window.location.pathname.startsWith("/blog/")) {
+      // Initialize syntax highlighting on blog post pages
+      initializeSyntaxHighlighting();
     }
   });
 }

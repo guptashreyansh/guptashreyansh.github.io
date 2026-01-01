@@ -1,0 +1,8 @@
+{
+  "id": "understanding-react-hooks",
+  "title": "Understanding React Hooks: A Deep Dive into useState and useEffect",
+  "date": "2024-01-15",
+  "summary": "Explore the fundamentals of React Hooks, focusing on useState and useEffect. Learn how these powerful hooks can simplify your component logic and improve code reusability.",
+  "categories": ["React", "JavaScript", "Frontend"]
+}
+

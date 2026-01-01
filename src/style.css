@@ -340,6 +340,27 @@ body {
   line-height: 1.6;
 }
 
+/* Prism.js syntax highlighting styles */
+.blog-post-body pre[class*="language-"] {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.blog-post-body code[class*="language-"] {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.blog-post-body pre[class*="language-"] code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
 .blog-post-body a {
   color: #667eea;
   text-decoration: underline;
