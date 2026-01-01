@@ -1,54 +1,71 @@
 import "./assets";
-import "./style.css"
-
-import * as RSSParser from "../node_modules/rss-parser/dist/rss-parser.min.js";
-import { RSS_URL, CORS_PROXY } from "./constants.js";
-
-function getBlogFeedContainer() {
-  return document.querySelector("#blog-feed-container")
-}
+import "./style.css";
+import { blogPosts } from "./blog-data.js";
 
 function formatDate(dateString) {
-  const date = new Date(dateString)
-  const selectedDate = date.toDateString().split(" ").slice(1)
-  selectedDate[1] = `${selectedDate[1]},`
-  return `${selectedDate.join(" ")}`
+  const date = new Date(dateString);
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  return date.toLocaleDateString('en-US', options);
 }
 
-function appendBlog(item) {
+function getBlogPreviewContainer() {
+  return document.querySelector("#blog-preview-container");
+}
+
+function getBlogListContainer() {
+  return document.querySelector("#blog-list-container");
+}
+
+function createBlogPreview(post) {
   const container = document.createElement("div");
-  container.classList.add("mb-6")
+  container.classList.add("blog-card");
+  
   const html = `
-    <h3 class="blog-title"><a class="hover:underline" target="_blank" href=${item.guid}>${item.title}</a></h3>
+    <h3 class="blog-title">
+      <a href="/blog/${post.id}.html">${post.title}</a>
+    </h3>
     <div class="blog-content">
-      <div class="mb-1">${formatDate(item.pubDate)}</div>
-      <p class="mb-2">${item.content}</p>
-      <div>${item.categories.map(category => `<div class="blog-category">${category}</div>`).join("")}</div>
+      <div class="blog-date">${formatDate(post.date)}</div>
+      <p class="blog-description">${post.summary}</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        ${post.categories.map(category => `<span class="blog-category">${category}</span>`).join("")}
+      </div>
     </div>
   `;
 
   container.innerHTML = html;
-  getBlogFeedContainer().appendChild(container)
+  return container;
 }
 
-function queryHashnodeFeed() {
-  let parser = new RSSParser();
-  parser.parseURL(CORS_PROXY + RSS_URL, function (err, feed) {
-    if (err) throw err;
-
-    getBlogFeedContainer().innerHTML = "";
-    feed.items.slice(0, 5).forEach(function (entry) {
-      appendBlog(entry)
-    })
-  })
+function displayBlogPreviews() {
+  const container = getBlogPreviewContainer();
+  if (!container) return;
+  
+  container.innerHTML = "";
+  // Show latest 3 posts on home page
+  blogPosts.slice(0, 3).forEach(post => {
+    container.appendChild(createBlogPreview(post));
+  });
 }
 
-function addOnLoadListener() {
-  window.addEventListener("load", queryHashnodeFeed)
+function displayAllBlogPosts() {
+  const container = getBlogListContainer();
+  if (!container) return;
+  
+  container.innerHTML = "";
+  blogPosts.forEach(post => {
+    container.appendChild(createBlogPreview(post));
+  });
 }
 
 function main() {
-  addOnLoadListener()
+  window.addEventListener("load", () => {
+    if (window.location.pathname === "/blog" || window.location.pathname === "/blog/") {
+      displayAllBlogPosts();
+    } else if (window.location.pathname === "/" || window.location.pathname === "/index.html") {
+      displayBlogPreviews();
+    }
+  });
 }
 
-main()
+main();
