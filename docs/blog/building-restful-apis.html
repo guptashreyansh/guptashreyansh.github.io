@@ -25,9 +25,9 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
       })();
     </script>
-  <script defer src="/runtime.development.d51b1e40e35dfee98701.js"></script><script defer src="/index.development.4ba6a9dda1b15578c642.js"></script><link href="/index.c53c1473a6ef6fdef45f.css" rel="stylesheet"></head>
+  <script defer src="/runtime.production.80f15c87777b4993add2.js"></script><script defer src="/index.production.46d11d736b325ea901de.js"></script><link href="/index.881bd0b2f326f0e97fec.css" rel="stylesheet"></head>
   <body class="min-h-screen w-screen">
-    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" onclick="window.toggleTheme && window.toggleTheme(); return false;">
       <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
       </svg>
@@ -154,18 +154,30 @@ end</code></pre>
         </footer>
       </article>
     </div>
+    <footer class="site-footer">
+      <p class="footer-text">Built with AI. Hosted on GitHub Pages.</p>
+    </footer>
     <script>
-      // Dark mode functionality for blog posts
+      // Dark mode functionality - must run immediately and be robust
       (function() {
+        'use strict';
         const html = document.documentElement;
         
         function getTheme() {
-          return localStorage.getItem('theme') || 'light';
+          try {
+            return localStorage.getItem('theme') || 'light';
+          } catch (e) {
+            return 'light';
+          }
         }
         
         function setTheme(theme) {
           html.setAttribute('data-theme', theme);
-          localStorage.setItem('theme', theme);
+          try {
+            localStorage.setItem('theme', theme);
+          } catch (e) {
+            // Ignore localStorage errors
+          }
         }
         
         function updateThemeIcon(theme) {
@@ -184,38 +196,38 @@ end</code></pre>
           }
         }
         
-        // Initialize theme immediately
+        // Expose toggle function globally - make it robust
+        window.toggleTheme = function() {
+          const currentTheme = html.getAttribute('data-theme') || getTheme();
+          const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          setTheme(newTheme);
+          updateThemeIcon(newTheme);
+        };
+        
+        // Set theme immediately
         const savedTheme = getTheme();
         setTheme(savedTheme);
         
-        // Initialize toggle when DOM is ready
-        function initTheme() {
+        // Initialize icon - try multiple times to ensure it works
+        function initIcon() {
           updateThemeIcon(savedTheme);
-          
-          const themeToggle = document.getElementById('theme-toggle');
-          if (themeToggle) {
-            // Use onclick to ensure it works
-            themeToggle.onclick = function(e) {
-              e.preventDefault();
-              e.stopPropagation();
-              const currentTheme = html.getAttribute('data-theme') || 'light';
-              const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-              setTheme(newTheme);
-              updateThemeIcon(newTheme);
-              return false;
-            };
-          }
         }
         
-        // Wait for DOM to be ready
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initTheme);
-        } else {
-          // DOM already loaded
-          window.addEventListener('load', initTheme);
-          // Also try immediately
-          setTimeout(initTheme, 100);
+        // Run immediately if possible
+        if (document.body) {
+          initIcon();
         }
+        
+        // Also run on DOM ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initIcon);
+        } else {
+          initIcon();
+        }
+        
+        // Fallback after a short delay
+        setTimeout(initIcon, 50);
+        setTimeout(initIcon, 200);
       })();
     </script>
   </body>
