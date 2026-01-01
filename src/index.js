@@ -106,13 +106,93 @@ function displayBlogPreviews() {
   });
 }
 
-function displayAllBlogPosts() {
+function displayAllBlogPosts(filteredPosts = null) {
   const container = getBlogListContainer();
   if (!container) return;
   
+  const postsToDisplay = filteredPosts !== null ? filteredPosts : blogPosts;
+  const resultsCountEl = document.getElementById('search-results-count');
+  
   container.innerHTML = "";
-  blogPosts.forEach(post => {
-    container.appendChild(createBlogPreview(post));
+  
+  if (postsToDisplay.length === 0) {
+    container.innerHTML = `
+      <div class="text-center py-12">
+        <p class="text-gray-600 dark:text-gray-400 text-lg">No articles found matching your search.</p>
+      </div>
+    `;
+    if (resultsCountEl) {
+      resultsCountEl.textContent = '';
+      resultsCountEl.classList.add('hidden');
+    }
+  } else {
+    postsToDisplay.forEach(post => {
+      container.appendChild(createBlogPreview(post));
+    });
+    
+    // Show results count if there's a search
+    if (filteredPosts !== null && resultsCountEl) {
+      const totalCount = blogPosts.length;
+      const filteredCount = filteredPosts.length;
+      if (filteredCount < totalCount) {
+        resultsCountEl.textContent = `Showing ${filteredCount} of ${totalCount} articles`;
+        resultsCountEl.classList.remove('hidden');
+      } else {
+        resultsCountEl.classList.add('hidden');
+      }
+    } else if (resultsCountEl) {
+      resultsCountEl.classList.add('hidden');
+    }
+  }
+}
+
+function searchBlogPosts(query) {
+  if (!query || query.trim() === '') {
+    return null; // Return null to show all posts
+  }
+  
+  const searchTerm = query.toLowerCase().trim();
+  
+  return blogPosts.filter(post => {
+    // Search in title
+    const titleMatch = post.title.toLowerCase().includes(searchTerm);
+    
+    // Search in summary
+    const summaryMatch = post.summary.toLowerCase().includes(searchTerm);
+    
+    // Search in categories/tags
+    const tagsMatch = post.categories.some(category => 
+      category.toLowerCase().includes(searchTerm)
+    );
+    
+    return titleMatch || summaryMatch || tagsMatch;
+  });
+}
+
+function initSearch() {
+  const searchInput = document.getElementById('search-input');
+  if (!searchInput) return;
+  
+  // Search on input (with debounce for better performance)
+  let searchTimeout;
+  searchInput.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      const query = e.target.value;
+      const filteredPosts = searchBlogPosts(query);
+      displayAllBlogPosts(filteredPosts);
+    }, 300); // 300ms debounce
+  });
+  
+  // Also search on Enter key
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      clearTimeout(searchTimeout);
+      const query = e.target.value;
+      const filteredPosts = searchBlogPosts(query);
+      displayAllBlogPosts(filteredPosts);
+    }
   });
 }
 
@@ -123,6 +203,7 @@ function main() {
   window.addEventListener("load", () => {
     if (window.location.pathname === "/blog" || window.location.pathname === "/blog/") {
       displayAllBlogPosts();
+      initSearch(); // Initialize search functionality
     } else if (window.location.pathname === "/" || window.location.pathname === "/index.html") {
       displayBlogPreviews();
     } else if (window.location.pathname.startsWith("/blog/")) {

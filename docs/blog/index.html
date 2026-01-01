@@ -22,7 +22,7 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
       })();
     </script>
-  <script defer src="/runtime.development.16d14b400f862704b1e9.js"></script><script defer src="/blog.development.5c298e699ce2a10d6341.js"></script><link href="/blog.7d47300575a661096f85.css" rel="stylesheet"></head>
+  <script defer src="/runtime.development.98215c1ea1ff9442975b.js"></script><script defer src="/blog.development.b097da5f0ae4a518bdbc.js"></script><link href="/blog.f5f4a37a997e8f15b12f.css" rel="stylesheet"></head>
   <body class="min-h-screen w-screen">
     <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" onclick="window.toggleTheme && window.toggleTheme(); return false;">
       <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +41,36 @@
 
       <div>
         <h1 class="blog-section-header mb-8">All Articles</h1>
+        
+        <!-- Search Bar -->
+        <div class="mb-8">
+          <div class="relative max-w-md">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search articles by title, summary, or tags..."
+              class="w-full px-4 py-3 pl-10 pr-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+            />
+            <svg
+              class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
+            </svg>
+          </div>
+          <div id="search-results-count" class="mt-2 text-sm text-gray-600 dark:text-gray-400 hidden">
+            <!-- Search results count will be shown here -->
+          </div>
+        </div>
+        
         <div id="blog-list-container">
           <!-- Blog posts will be inserted here -->
         </div>
