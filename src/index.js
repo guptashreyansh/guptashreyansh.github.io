@@ -197,8 +197,15 @@ function initSearch() {
 }
 
 function main() {
-  // Initialize dark mode immediately to prevent flash
-  initDarkMode();
+  // Only initialize dark mode on home page (blog pages have their own inline scripts)
+  const isBlogPage = window.location.pathname === "/blog" || 
+                     window.location.pathname === "/blog/" || 
+                     window.location.pathname.startsWith("/blog/");
+  
+  if (!isBlogPage) {
+    // Initialize dark mode immediately to prevent flash
+    initDarkMode();
+  }
   
   window.addEventListener("load", () => {
     if (window.location.pathname === "/blog" || window.location.pathname === "/blog/") {

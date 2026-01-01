@@ -84,17 +84,26 @@
       </article>
     </div>
     <script>
-      // Dark mode functionality - expose globally for inline onclick
-      (function initDarkMode() {
+      // Dark mode functionality - must run immediately and be robust
+      (function() {
+        'use strict';
         const html = document.documentElement;
         
         function getTheme() {
-          return localStorage.getItem('theme') || 'light';
+          try {
+            return localStorage.getItem('theme') || 'light';
+          } catch (e) {
+            return 'light';
+          }
         }
         
         function setTheme(theme) {
           html.setAttribute('data-theme', theme);
-          localStorage.setItem('theme', theme);
+          try {
+            localStorage.setItem('theme', theme);
+          } catch (e) {
+            // Ignore localStorage errors
+          }
         }
         
         function updateThemeIcon(theme) {
@@ -113,9 +122,9 @@
           }
         }
         
-        // Expose toggle function globally
+        // Expose toggle function globally - make it robust
         window.toggleTheme = function() {
-          const currentTheme = html.getAttribute('data-theme') || 'light';
+          const currentTheme = html.getAttribute('data-theme') || getTheme();
           const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
           setTheme(newTheme);
           updateThemeIcon(newTheme);
@@ -125,18 +134,26 @@
         const savedTheme = getTheme();
         setTheme(savedTheme);
         
-        // Initialize icon when DOM is ready
+        // Initialize icon - try multiple times to ensure it works
         function initIcon() {
           updateThemeIcon(savedTheme);
         }
         
-        if (document.readyState === 'complete') {
+        // Run immediately if possible
+        if (document.body) {
           initIcon();
-        } else {
-          window.addEventListener('load', initIcon);
-          document.addEventListener('DOMContentLoaded', initIcon);
-          setTimeout(initIcon, 100);
         }
+        
+        // Also run on DOM ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initIcon);
+        } else {
+          initIcon();
+        }
+        
+        // Fallback after a short delay
+        setTimeout(initIcon, 50);
+        setTimeout(initIcon, 200);
       })();
     </script>
   </body>
