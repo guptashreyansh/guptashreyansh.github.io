@@ -136,12 +136,12 @@ function displayAllBlogPosts(filteredPosts = null) {
       const filteredCount = filteredPosts.length;
       if (filteredCount < totalCount) {
         resultsCountEl.textContent = `Showing ${filteredCount} of ${totalCount} articles`;
-        resultsCountEl.classList.remove('hidden');
+        resultsCountEl.style.display = 'block';
       } else {
-        resultsCountEl.classList.add('hidden');
+        resultsCountEl.style.display = 'none';
       }
     } else if (resultsCountEl) {
-      resultsCountEl.classList.add('hidden');
+      resultsCountEl.style.display = 'none';
     }
   }
 }
